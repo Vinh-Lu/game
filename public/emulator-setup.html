@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmulatorJS Setup Guide</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        code { background: #f5f5f5; padding: 2px 6px; border-radius: 4px; }
+        pre { background: #f5f5f5; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        .warning { background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 8px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>EmulatorJS Setup Guide</h1>
+    
+    <div class="warning">
+        <strong>Important:</strong> This is a demo implementation. To use real ROM files, you need to:
+        <ul>
+            <li>Own the original game cartridges/discs</li>
+            <li>Create ROM dumps legally</li>
+            <li>Ensure compliance with copyright laws in your jurisdiction</li>
+        </ul>
+    </div>
+
+    <h2>Directory Structure</h2>
+    <pre>
+public/
+├── roms/                 # ROM files (.nes, .smc, .gba, etc.)
+│   ├── contra.nes
+│   ├── mario.nes
+│   └── zelda.nes
+├── emulator/            # EmulatorJS files (optional local hosting)
+│   ├── data/
+│   └── cores/
+└── games.json           # Game metadata
+    </pre>
+
+    <h2>Adding Real ROM Files</h2>
+    <ol>
+        <li>Place ROM files in the <code>public/roms/</code> directory</li>
+        <li>Update <code>public/games.json</code> with correct ROM paths</li>
+        <li>Ensure ROM file extensions match the system:
+            <ul>
+                <li>NES: .nes</li>
+                <li>SNES: .smc, .sfc</li>
+                <li>GBA: .gba</li>
+                <li>N64: .n64, .z64</li>
+                <li>PS1: .bin/.cue, .iso</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>EmulatorJS Configuration</h2>
+    <p>The emulator is configured in <code>components/game-player.tsx</code>:</p>
+    <pre>
+window.EJS_player = '#game'           // Container element
+window.EJS_gameUrl = game.rom         // ROM file path
+window.EJS_core = getEmulatorCore()   // Emulator core
+window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/'
+    </pre>
+
+    <h2>Supported Systems</h2>
+    <ul>
+        <li><strong>NES:</strong> Nintendo Entertainment System</li>
+        <li><strong>SNES:</strong> Super Nintendo Entertainment System</li>
+        <li><strong>GBA:</strong> Game Boy Advance</li>
+        <li><strong>N64:</strong> Nintendo 64</li>
+        <li><strong>PS1:</strong> PlayStation 1</li>
+    </ul>
+
+    <h2>Legal Considerations</h2>
+    <p>When implementing this for production:</p>
+    <ul>
+        <li>Only use ROM files you legally own</li>
+        <li>Consider implementing user upload functionality instead of hosting ROMs</li>
+        <li>Add appropriate disclaimers and terms of service</li>
+        <li>Respect intellectual property rights</li>
+    </ul>
+</body>
+</html>
